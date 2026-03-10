@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palak Rajput – Social Media Expert & Content Creator</title>
+  <meta name="description" content="Palak Rajput – Social Media Expert & Content Creator. Transforming brands through powerful content strategy and social media marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --lime: #D3FC03;
+      --yellow: #F8FC03;
+      --red: #FC3003;
+      --black: #000000;
+      --white: #ffffff;
+      --gray: #111111;
+      --gray2: #1a1a1a;
+      --gray3: #222222;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--lime);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--lime);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, width 0.25s, height 0.25s, border-color 0.25s;
+    }
+    .cursor.hover { width: 20px; height: 20px; background: var(--red); }
+    .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--red); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(211,252,3,0.15);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--white); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--lime);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--lime);
+      color: var(--black) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 700 !important;
+      letter-spacing: 2px;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--yellow) !important; transform: translateY(-2px); }
+    .nav-cta::after { display: none !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: none; background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--lime);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* MOBILE NAV */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 4px;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--lime); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+      gap: 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 40%, rgba(211,252,3,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(252,48,3,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(211,252,3,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(211,252,3,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--lime);
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 1.5rem;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--lime);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--white);
+      animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+    .hero-name .highlight { color: var(--lime); }
+    .hero-name .red { color: var(--red); }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: rgba(255,255,255,0.6);
+      margin: 1rem 0 1.5rem;
+      animation: fadeSlideUp 1s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeSlideUp 1.1s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeSlideUp 1.2s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--black);
+      padding: 0.9rem 2.2rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .btn-primary:hover { background: var(--yellow); transform: translateY(-3px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-3px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+      animation: fadeSlideUp 1.3s 0.5s ease both;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.2rem;
+    }
+
+    /* Hero Visual Side */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeSlideUp 1s 0.3s ease both;
+    }
+    .hero-card-wrapper {
+      position: relative;
+      width: min(380px, 100%);
+    }
+    .hero-main-card {
+      background: var(--gray2);
+      border: 1px solid rgba(211,252,3,0.2);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lime), var(--yellow), var(--red));
+    }
+    .avatar-ring {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      border: 3px solid var(--lime);
+      background: linear-gradient(135deg, var(--gray3), var(--gray2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--lime);
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(211,252,3,0.3);
+      animation: spin 10s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      text-align: center;
+      color: var(--white);
+    }
+    .card-role {
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-metrics {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .metric-chip {
+      background: rgba(211,252,3,0.05);
+      border: 1px solid rgba(211,252,3,0.1);
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .metric-chip .n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .metric-chip .l {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.2rem;
+    }
+    .floating-badge {
+      position: absolute;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .badge-1 { top: -1rem; right: -1rem; }
+    .badge-2 { bottom: 2rem; left: -1.5rem; background: var(--lime); color: var(--black); animation-delay: 1s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--lime);
+      color: var(--black);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      padding: 0 2rem;
+    }
+    .ticker-dot { color: var(--red); margin: 0 0.5rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 30px; height: 1px;
+      background: var(--lime);
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+    .section-title .accent { color: var(--lime); }
+    .section-title .red { color: var(--red); }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: rgba(211,252,3,0.08);
+    }
+    .service-card {
+      background: var(--black);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: none;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--lime);
+      transition: width 0.4s;
+    }
+    .service-card:hover { background: var(--gray2); }
+    .service-card:hover::after { width: 100%; }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-num {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(211,252,3,0.05);
+      line-height: 1;
+    }
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+      color: var(--white);
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.5);
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      text-decoration: none;
+      font-weight: 600;
+      transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 0.9rem; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--gray2);
+      border: 1px solid rgba(211,252,3,0.1);
+      padding: 3rem;
+      position: relative;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--lime), var(--red));
+    }
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2rem;
+    }
+    .about-skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .skill-tag {
+      border: 1px solid rgba(211,252,3,0.2);
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--lime); color: var(--lime); }
+    .about-accent-card {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      background: var(--lime);
+      color: var(--black);
+      padding: 1.5rem;
+      width: 180px;
+    }
+    .about-accent-card .big { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1; }
+    .about-accent-card .small { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 0.2rem; font-weight: 700; }
+
+    .about-text p {
+      font-size: 1rem; line-height: 1.9;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.5rem;
+    }
+    .about-list {
+      list-style: none; margin: 1.5rem 0;
+    }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.8rem;
+      line-height: 1.6;
+    }
+    .about-list li::before {
+      content: '→';
+      color: var(--lime);
+      font-size: 0.85rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+    .email-highlight {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--lime);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(211,252,3,0.3);
+      padding-bottom: 0.2rem;
+      transition: border-color 0.2s;
+    }
+    .email-highlight:hover { border-color: var(--lime); }
+
+    /* RESULTS / NUMBERS */
+    .results { background: var(--gray2); }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px; margin-top: 4rem;
+      background: rgba(255,255,255,0.05);
+    }
+    .result-item {
+      background: var(--black);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .result-item:hover { background: var(--gray2); }
+    .result-item::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .result-item:hover::before { transform: scaleX(1); }
+    .result-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      color: var(--lime);
+      line-height: 1;
+      display: block;
+    }
+    .result-label {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.5rem;
+    }
+
+    /* PROCESS */
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0; margin-top: 4rem;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute; top: 2.5rem; left: 0; right: 0;
+      height: 1px;
+      background: rgba(211,252,3,0.15);
+    }
+    .step {
+      padding: 2.5rem 2rem;
+      position: relative;
+      border-right: 1px solid rgba(211,252,3,0.08);
+    }
+    .step:last-child { border-right: none; }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+      background: var(--black);
+      display: inline-block;
+      padding-right: 1rem;
+      position: relative; z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+    }
+    .step-desc {
+      font-size: 0.85rem; line-height: 1.7;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--black); overflow: hidden; }
+    .testimonials-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .testi-track-wrapper { overflow: hidden; }
+    .testi-row {
+      display: flex; gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .testi-row:first-child { animation: scrollLeft 40s linear infinite; }
+    .testi-row:last-child { animation: scrollRight 45s linear infinite; }
+    @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes scrollRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .testi-card {
+      background: var(--gray2);
+      border: 1px solid rgba(211,252,3,0.08);
+      padding: 2rem;
+      min-width: 320px;
+      max-width: 320px;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(211,252,3,0.3); }
+    .testi-quote-icon {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(211,252,3,0.1);
+      position: absolute; top: 0.5rem; right: 1rem;
+    }
+    .testi-stars {
+      display: flex; gap: 3px;
+      margin-bottom: 1rem;
+    }
+    .star { color: var(--yellow); font-size: 0.85rem; }
+    .testi-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(211,252,3,0.2), rgba(252,48,3,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem;
+      color: var(--lime);
+      flex-shrink: 0;
+      border: 1px solid rgba(211,252,3,0.2);
+    }
+    .testi-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+    .testi-role { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.1rem; }
+    .testi-platform {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: 0.62rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: rgba(211,252,3,0.08);
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* PRICING */
+    .pricing { background: var(--gray2); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; margin-top: 4rem;
+    }
+    .price-card {
+      background: var(--black);
+      border: 1px solid rgba(211,252,3,0.1);
+      padding: 2.5rem;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .price-card:hover { border-color: rgba(211,252,3,0.4); transform: translateY(-6px); }
+    .price-card.featured {
+      border-color: var(--lime);
+      background: linear-gradient(135deg, rgba(211,252,3,0.04) 0%, var(--black) 100%);
+    }
+    .price-badge {
+      position: absolute; top: -1px; right: 1.5rem;
+      background: var(--lime); color: var(--black);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+    }
+    .price-tier {
+      font-size: 0.72rem; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--lime);
+      margin-bottom: 0.8rem;
+    }
+    .price-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; line-height: 1;
+      color: var(--lime);
+    }
+    .price-period { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .price-divider {
+      height: 1px; background: rgba(211,252,3,0.1);
+      margin: 1.5rem 0;
+    }
+    .price-features { list-style: none; margin-bottom: 2rem; }
+    .price-features li {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.7rem;
+    }
+    .price-features li::before {
+      content: '✓';
+      color: var(--lime);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .price-cta {
+      display: block; width: 100%;
+      text-align: center; text-decoration: none;
+      padding: 0.9rem;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: none;
+      border: 1px solid rgba(211,252,3,0.3);
+      color: var(--lime);
+      background: transparent;
+    }
+    .price-cta:hover { background: var(--lime); color: var(--black); }
+    .price-card.featured .price-cta {
+      background: var(--lime); color: var(--black);
+    }
+    .price-card.featured .price-cta:hover { background: var(--yellow); }
+
+    /* CONTACT */
+    .contact { background: var(--black); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .contact-info { }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1px solid rgba(211,252,3,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--lime);
+    }
+    .contact-label {
+      font-size: 0.68rem; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      margin-bottom: 0.2rem;
+    }
+    .contact-value {
+      font-size: 0.95rem; color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-value:hover { color: var(--lime); }
+
+    .contact-form { }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label {
+      display: block;
+      font-size: 0.68rem; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--gray2);
+      border: 1px solid rgba(211,252,3,0.1);
+      color: var(--white);
+      padding: 0.9rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      cursor: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--lime); }
+    .form-textarea { height: 130px; resize: none; }
+    .form-submit {
+      width: 100%;
+      background: var(--lime); color: var(--black);
+      border: none; padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .form-submit:hover { background: var(--yellow); transform: translateY(-2px); }
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem;
+      color: var(--lime);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 3px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray2);
+      border-top: 1px solid rgba(211,252,3,0.08);
+      padding: 3rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 3px;
+      color: var(--lime);
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+    .footer-socials {
+      display: flex; gap: 1rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(211,252,3,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none; font-size: 0.85rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-btn:hover {
+      border-color: var(--lime);
+      color: var(--black);
+      background: var(--lime);
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 7rem; }
+      .hero-visual { order: -1; }
+      .hero-card-wrapper { max-width: 320px; margin: 0 auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-accent-card { position: static; margin-top: 1.5rem; display: inline-block; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .process-steps::before { display: none; }
+      .testi-card { min-width: 270px; max-width: 270px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .hero-content { align-items: center; display: flex; flex-direction: column; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-desc { text-align: center; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 4rem 4%; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .about-skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">PALAK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#results" onclick="closeMobileNav()">Results</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Testimonials</a>
+  <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Projects</div>
+    <h1 class="hero-name">
+      PALAK<br>
+      <span class="highlight">RAJ</span><span class="red">PUT</span>
+    </h1>
+    <p class="hero-title">Social Media Expert & Content Creator</p>
+    <p class="hero-desc">I transform brands into digital powerhouses through razor-sharp content strategy, viral social media campaigns, and storytelling that converts audiences into loyal customers.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Work With Me →</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Brands Scaled</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">8M+</div>
+        <div class="stat-label">Reach Generated</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-wrapper">
+      <div class="floating-badge badge-1">✦ Top Rated</div>
+      <div class="hero-main-card">
+        <div class="avatar-ring">PR</div>
+        <div class="card-name">Palak Rajput</div>
+        <div class="card-role">Social Media Expert</div>
+        <div class="card-metrics">
+          <div class="metric-chip"><div class="n">150K+</div><div class="l">Followers Built</div></div>
+          <div class="metric-chip"><div class="n">10x</div><div class="l">Avg. ROI</div></div>
+          <div class="metric-chip"><div class="n">5★</div><div class="l">Rating</div></div>
+          <div class="metric-chip"><div class="n">3yrs+</div><div class="l">Experience</div></div>
+        </div>
+      </div>
+      <div class="floating-badge badge-2">📧 palakrajput410@gmail.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">CONTENT STRATEGY <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">INSTAGRAM REELS <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">BRAND BUILDING <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">VIRAL CAMPAIGNS <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SEO CONTENT <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SOCIAL MEDIA MANAGEMENT <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">YOUTUBE GROWTH <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">INFLUENCER STRATEGY <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">CONTENT STRATEGY <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">INSTAGRAM REELS <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">BRAND BUILDING <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">VIRAL CAMPAIGNS <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SEO CONTENT <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SOCIAL MEDIA MANAGEMENT <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">YOUTUBE GROWTH <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">INFLUENCER STRATEGY <span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">SERVICES THAT<br><span class="accent">DELIVER RESULTS</span></div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-icon">📱</span>
+      <div class="service-title">Social Media Strategy</div>
+      <p class="service-desc">Data-driven social media roadmaps tailored to your brand. From content calendars to platform-specific tactics that grow audiences and drive engagement consistently.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-icon">🎬</span>
+      <div class="service-title">Video & Reels Creation</div>
+      <p class="service-desc">Scroll-stopping Reels and short-form videos optimized for maximum reach. I craft hooks, scripts, and visual concepts that the algorithm loves and audiences share.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-icon">✍️</span>
+      <div class="service-title">Content Writing & Copywriting</div>
+      <p class="service-desc">Compelling captions, blog posts, and ad copy that blend SEO with brand voice. Every word is crafted to inform, engage, and convert your target audience.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-icon">🏷️</span>
+      <div class="service-title">Personal Branding</div>
+      <p class="service-desc">Build an unforgettable personal brand that positions you as the go-to expert in your niche. From bio to aesthetic to voice — I make you stand out powerfully online.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-icon">📊</span>
+      <div class="service-title">Analytics & Growth Consulting</div>
+      <p class="service-desc">Deep-dive analytics reviews and growth hacking sessions. I decode your metrics, identify what's working, and build optimized strategies that scale your presence fast.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">06</span>
+      <span class="service-icon">🤝</span>
+      <div class="service-title">Brand Collaboration Strategy</div>
+      <p class="service-desc">Identify, pitch, and secure brand partnerships that align with your audience and values. I help creators and businesses land collaborations that generate real revenue.</p>
+      <a href="#contact" class="service-link">Get Started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card-main">
+        <p class="about-quote">"Content is not just king — it's the entire kingdom. The right words at the right time can build empires."</p>
+        <div class="about-skills-grid">
+          <div class="skill-tag">Instagram</div>
+          <div class="skill-tag">YouTube</div>
+          <div class="skill-tag">LinkedIn</div>
+          <div class="skill-tag">Facebook Ads</div>
+          <div class="skill-tag">Canva / Figma</div>
+          <div class="skill-tag">SEO Writing</div>
+          <div class="skill-tag">Reels Strategy</div>
+          <div class="skill-tag">Email Marketing</div>
+        </div>
+      </div>
+      <div class="about-accent-card">
+        <div class="big">3+</div>
+        <div class="small">Years of Proven Excellence</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Who I Am</div>
+      <div class="section-title">THE MIND<br><span class="accent">BEHIND</span> THE<br><span class="red">CONTENT</span></div>
+      <p>Hi, I'm Palak Rajput — a passionate Social Media Expert and Content Creator based in Delhi, India. I've spent years mastering the art and science of digital storytelling, helping brands of all sizes build powerful online presences.</p>
+      <p>My approach blends creative intuition with data-driven strategy. I don't just create content — I architect experiences that connect with audiences on a human level, while optimizing every element for algorithmic performance.</p>
+      <ul class="about-list">
+        <li>500+ successful brand transformations across 15+ industries</li>
+        <li>Expertise in Instagram, YouTube, LinkedIn & emerging platforms</li>
+        <li>Viral content with millions of cumulative views and impressions</li>
+        <li>Regular contributor to top digital marketing publications</li>
+      </ul>
+      <a href="mailto:palakrajput410@gmail.com" class="email-highlight">
+        📧 palakrajput410@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="results">
+  <div class="section-label">By The Numbers</div>
+  <div class="section-title">RESULTS THAT<br><span class="accent">SPEAK</span> <span class="red">LOUDER</span></div>
+  <div class="results-grid">
+    <div class="result-item reveal"><span class="result-num">500+</span><div class="result-label">Brands Elevated</div></div>
+    <div class="result-item reveal"><span class="result-num">8M+</span><div class="result-label">Total Reach Generated</div></div>
+    <div class="result-item reveal"><span class="result-num">400%</span><div class="result-label">Avg. Engagement Lift</div></div>
+    <div class="result-item reveal"><span class="result-num">98%</span><div class="result-label">Client Satisfaction</div></div>
+    <div class="result-item reveal"><span class="result-num">150K+</span><div class="result-label">Max Followers Built</div></div>
+    <div class="result-item reveal"><span class="result-num">10x</span><div class="result-label">Average ROI</div></div>
+    <div class="result-item reveal"><span class="result-num">2M+</span><div class="result-label">Viral Video Views</div></div>
+    <div class="result-item reveal"><span class="result-num">20+</span><div class="result-label">Brand Deals Closed</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How I Work</div>
+  <div class="section-title">MY <span class="accent">PROVEN</span><br><span class="red">PROCESS</span></div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">STEP 01</div>
+      <div class="step-title">Discovery Call</div>
+      <p class="step-desc">We start with a deep-dive conversation to understand your brand, goals, audience, and what's been working (or not) so far.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">STEP 02</div>
+      <div class="step-title">Strategy Design</div>
+      <p class="step-desc">I build a bespoke content strategy with clear objectives, platform tactics, content pillars, and a realistic roadmap to your goals.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">STEP 03</div>
+      <div class="step-title">Content Creation</div>
+      <p class="step-desc">Creation begins — scripts, visuals, captions, reels, carousels — every piece crafted with purpose and polished to perfection.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">STEP 04</div>
+      <div class="step-title">Publish & Optimize</div>
+      <p class="step-desc">We publish strategically, monitor performance in real-time, and continuously optimize based on data for maximum impact and growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="testimonials-header reveal">
+    <div>
+      <div class="section-label">Social Proof</div>
+      <div class="section-title">WHAT CLIENTS<br><span class="accent">SAY</span> <span class="red">ABOUT</span> ME</div>
+    </div>
+    <a href="#contact" class="btn-primary">Become a Success Story →</a>
+  </div>
+  <div class="testi-track-wrapper">
+    <div class="testi-row" id="row1"></div>
+    <div class="testi-row" id="row2"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <div class="section-label reveal">Investment Plans</div>
+  <div class="section-title reveal">PACKAGES FOR<br><span class="accent">EVERY</span> <span class="red">AMBITION</span></div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-tier">Starter</div>
+      <div class="price-name">Essentials</div>
+      <div class="price-amount">₹15,000</div>
+      <div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Content Strategy Audit</li>
+        <li>10 Social Media Posts/Month</li>
+        <li>2 Reels Scripts</li>
+        <li>Monthly Performance Report</li>
+        <li>Email Support</li>
+        <li>1 Strategy Call/Month</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Started →</a>
+    </div>
+    <div class="price-card featured reveal">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-tier">Professional</div>
+      <div class="price-name">Growth</div>
+      <div class="price-amount">₹35,000</div>
+      <div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Full Content Strategy</li>
+        <li>25 Posts + 8 Reels/Month</li>
+        <li>Caption & Hashtag Optimization</li>
+        <li>Weekly Analytics Reviews</li>
+        <li>Dedicated Account Manager</li>
+        <li>Priority WhatsApp Support</li>
+        <li>Weekly Strategy Calls</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Started →</a>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-tier">Enterprise</div>
+      <div class="price-name">Domination</div>
+      <div class="price-amount">₹75K+</div>
+      <div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Custom Full-Scale Strategy</li>
+        <li>Unlimited Content Production</li>
+        <li>Multi-Platform Management</li>
+        <li>Brand Collaboration Outreach</li>
+        <li>24/7 Priority Support</li>
+        <li>Dedicated Content Team</li>
+        <li>Quarterly Brand Reviews</li>
+      </ul>
+      <a href="#contact" class="price-cta">Let's Talk →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Let's Connect</div>
+      <div class="section-title">READY TO<br><span class="accent">GO</span> <span class="red">VIRAL?</span></div>
+      <p style="color: rgba(255,255,255,0.6); line-height:1.8; margin-bottom:2.5rem; font-size:0.95rem;">Whether you're launching a brand, scaling an existing presence, or need a content overhaul — I'd love to hear about your goals. Let's create something extraordinary together.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <a href="mailto:palakrajput410@gmail.com" class="contact-value">palakrajput410@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <span class="contact-value">New Delhi, India</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <div class="contact-label">Response Time</div>
+          <span class="contact-value">Within 24 Hours</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Availability</div>
+          <span class="contact-value">Open to New Projects</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div id="contactFormWrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="fname" placeholder="Rohit Sharma" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="femail" placeholder="you@brand.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Needed</label>
+          <input type="text" class="form-input" id="fservice" placeholder="e.g. Social Media Strategy, Content Creation..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Me About Your Goals</label>
+          <textarea class="form-textarea" id="fmessage" placeholder="Describe your brand, current challenges, and what you'd like to achieve..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message → Let's Create</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        ✦ MESSAGE RECEIVED!<br><span style="font-size:0.9rem; font-family:'DM Sans', sans-serif; font-weight:400; color:rgba(255,255,255,0.6); letter-spacing:1px;">I'll be in touch within 24 hours.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PALAK<span style="color:var(--red)">.</span>RAJPUT</div>
+  <div class="footer-copy">© 2026 Palak Rajput. Social Media Expert & Content Creator. New Delhi, India.</div>
+  <div class="footer-socials">
+    <a href="mailto:palakrajput410@gmail.com" class="social-btn" title="Email">✉</a>
+    <a href="#" class="social-btn" title="Instagram">IG</a>
+    <a href="#" class="social-btn" title="LinkedIn">in</a>
+    <a href="#" class="social-btn" title="YouTube">YT</a>
+  </div>
+</footer>
+
+<script>
+  // TESTIMONIALS DATA
+  const testimonials = [
+    { id:1, name:"Rohan Mehta", role:"Founder, TechStartup Delhi", rating:5, text:"Palak transformed our brand's social media presence completely. Within 3 months, our Instagram followers grew from 2K to 28K. Her content strategy is absolutely brilliant and results-driven.", platform:"Instagram Growth" },
+    { id:2, name:"Sneha Kapoor", role:"CEO, FashionForward", rating:5, text:"Working with Palak was a game-changer for our fashion brand. Her reels strategy boosted our engagement by 400% and directly contributed to a 60% increase in online sales.", platform:"Content Strategy" },
+    { id:3, name:"Amit Sharma", role:"Director, EduTech India", rating:5, text:"Palak's content marketing expertise helped us reach students across India. Our LinkedIn presence grew massively, and we got featured in top education publications. Exceptional work!", platform:"LinkedIn Marketing" },
+    { id:4, name:"Priya Nair", role:"Marketing Head, HealthPlus Clinic", rating:5, text:"Our healthcare brand needed a trustworthy digital voice. Palak created content that was both professional and engaging. Patient inquiries through social media tripled in just 2 months.", platform:"Healthcare Content" },
+    { id:5, name:"Vikram Singh", role:"Co-founder, FoodieDelhi", rating:5, text:"Palak's food content strategy was phenomenal. Her photography direction, caption writing, and hashtag research helped us become one of Delhi's top food accounts with 150K+ followers.", platform:"Food & Lifestyle" },
+    { id:6, name:"Kavita Joshi", role:"Owner, Boutique Luxe", rating:5, text:"As a luxury boutique owner, I needed content that reflected our brand values. Palak delivered stunning visual content strategies that attracted high-end clientele. Revenue up 45%!", platform:"Luxury Brand Content" },
+    { id:7, name:"Arjun Patel", role:"CTO, SoftSolutions", rating:5, text:"Palak simplified our complex tech services into relatable, engaging content. Our B2B LinkedIn campaigns generated 200+ qualified leads in a single quarter. Highly recommended!", platform:"B2B Content" },
+    { id:8, name:"Deepika Rao", role:"Lifestyle Influencer", rating:5, text:"Palak mentored me on content creation and monetization. Her guidance helped me go from 5K to 100K followers in 8 months and land 3 major brand collaborations. Life-changing!", platform:"Influencer Coaching" },
+    { id:9, name:"Manish Gupta", role:"Real Estate Developer", rating:5, text:"Real estate content is challenging but Palak nailed it. Her video walkthroughs and storytelling approach helped us sell out a 40-unit project in record time. Outstanding ROI!", platform:"Real Estate Marketing" },
+    { id:10, name:"Ananya Verma", role:"HR Manager, CorpSolutions", rating:5, text:"Palak's employer branding content strategy helped us attract top talent. Our LinkedIn company page went from 500 to 15K followers, and quality job applications increased by 300%.", platform:"Employer Branding" },
+    { id:11, name:"Rahul Khanna", role:"Fitness Entrepreneur", rating:5, text:"My fitness coaching brand needed a strong online voice. Palak's content plan was spot-on — authentic, motivating, and algorithm-friendly. My YouTube channel hit 50K subscribers fast!", platform:"YouTube Growth" },
+    { id:12, name:"Sunita Agarwal", role:"E-commerce Owner", rating:5, text:"Palak's product content strategy drove incredible results for our online store. Conversion rates improved by 85%, and our social media ads ROAS went from 2x to 7x. Simply amazing!", platform:"E-commerce Content" },
+    { id:13, name:"Karan Malhotra", role:"Music Producer", rating:5, text:"Palak helped me build my personal brand as a music producer. Her Instagram Reels strategy got one of my tracks viral with 2M+ views. She understands the creative industry deeply.", platform:"Music & Entertainment" },
+    { id:14, name:"Nisha Bajaj", role:"Travel Blogger", rating:5, text:"Palak's travel content strategies helped me partner with 10+ tourism boards within a year. Her understanding of storytelling and visual aesthetics is unmatched in the industry.", platform:"Travel Content" },
+    { id:15, name:"Suresh Iyer", role:"Finance Consultant", rating:5, text:"Finance content is dry by nature, but Palak made it exciting and accessible. Our YouTube financial literacy series crossed 1M total views. Her creativity and data insight are rare.", platform:"Finance Content" },
+    { id:16, name:"Pooja Saxena", role:"Bakery Owner, Sugar & Spice", rating:5, text:"Palak's content strategy took my home bakery from local to national recognition. Featured in Times Food and Zomato's top picks — all thanks to her incredible social media work!", platform:"Food Business" },
+    { id:17, name:"Devesh Tiwari", role:"NGO Director", rating:5, text:"Palak helped our NGO tell powerful stories that resonated with donors globally. Our fundraising campaigns exceeded targets by 220%. She brings heart and strategy together perfectly.", platform:"NGO & Social Cause" },
+    { id:18, name:"Richa Pandey", role:"Beauty Brand Founder", rating:5, text:"Launching our D2C beauty brand felt overwhelming until Palak stepped in. Her launch content strategy got us 10K Instagram followers on day one. We sold out our first batch in 48 hours!", platform:"Brand Launch" },
+    { id:19, name:"Nikhil Chandra", role:"Sports Academy Head", rating:5, text:"Palak created a compelling digital presence for our sports academy. Enrollment increased by 70% after her content campaigns. Her work ethic and creativity are truly world-class.", platform:"Sports & Fitness" },
+    { id:20, name:"Meera Pillai", role:"Author & Speaker", rating:5, text:"Palak helped me establish myself as a thought leader online. Her LinkedIn strategy, book launch content, and speaking event promotions helped me 10x my speaking bookings. A true expert!", platform:"Personal Branding" }
+  ];
+
+  function buildCard(t) {
+    const initials = t.name.split(' ').map(n => n[0]).join('');
+    const stars = '★'.repeat(t.rating);
+    return `
+      <div class="testi-card">
+        <div class="testi-platform">${t.platform}</div>
+        <div class="testi-quote-icon">"</div>
+        <div class="testi-stars">${[...stars].map(s => `<span class="star">${s}</span>`).join('')}</div>
+        <p class="testi-text">${t.text}</p>
+        <div class="testi-author">
+          <div class="testi-avatar">${initials}</div>
+          <div>
+            <div class="testi-name">${t.name}</div>
+            <div class="testi-role">${t.role}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // Populate two rows with duplicated data for infinite scroll
+  const row1 = document.getElementById('row1');
+  const row2 = document.getElementById('row2');
+  const half1 = testimonials.slice(0, 10);
+  const half2 = testimonials.slice(10, 20);
+  // Duplicate for smooth looping
+  [...half1, ...half1].forEach(t => row1.innerHTML += buildCard(t));
+  [...half2, ...half2].forEach(t => row2.innerHTML += buildCard(t));
+
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    if (cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
+    if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .service-card, .price-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor?.classList.add('hover'); ring?.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor?.classList.remove('hover'); ring?.classList.remove('hover'); });
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger?.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobileNav() {
+    hamburger?.classList.remove('open');
+    mobileNav?.classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FORM SUBMIT
+  function submitForm() {
+    const name = document.getElementById('fname')?.value.trim();
+    const email = document.getElementById('femail')?.value.trim();
+    if (!name || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // NAV SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(0,0,0,0.97)';
+    } else {
+      nav.style.background = 'rgba(0,0,0,0.85)';
+    }
+  });
+</script>
+</body>
+</html>
